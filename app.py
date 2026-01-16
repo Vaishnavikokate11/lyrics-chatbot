@@ -6,6 +6,8 @@ from unidecode import unidecode
 from mood_model import predict_mood
 import auth
 import time
+from dotenv import load_dotenv
+import os
 
 # ---------------- CONFIG & STYLES ----------------
 st.set_page_config(page_title="RythmChat", page_icon="🎵", layout="wide")
@@ -116,11 +118,12 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # ---------------- KEYS & CLIENTS ----------------
-GENIUS_API_KEY = "J0RtF2PbgCYR2J72tOFqUag6KRqCqv0ye2l9wFvMagpshsjshP58iqD1Q3c1d7rn"
-OPENAI_API_KEY = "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"
 
-client = OpenAI(api_key=OPENAI_API_KEY)
-genius = Genius(GENIUS_API_KEY)
+
+load_dotenv() 
+api_key = os.getenv("OPENAI_API_KEY")
+client = OpenAI(api_key=api_key)
+genius = Genius(os.getenv("GENIUS_API_KEY"))
 
 # ---------------- AUTH INIT ----------------
 auth.init_db()
